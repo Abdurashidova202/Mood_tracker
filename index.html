@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Tracker</title>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.3s ease;
+    }
+
+    #container {
+        padding: 50px 20px;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    h2 { font-size: 2em; margin-bottom: 10px; }
+    p { font-size: 1.2em; margin-bottom: 15px; }
+    h4 { font-size: 1.5em; margin-bottom: 20px; }
+
+    .mood-buttons {
+        display: flex;
+        justify-content: space-around; /* tugmalar orasida joy */
+        flex-wrap: wrap;
+        gap: 10px; /* tugmalar orasida kichik bo‘shliq */
+        margin-top: 20px;
+    }
+
+    button {
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        flex: 1 1 100px;
+        transition: transform 0.2s;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    #happy { background-color: rgb(240, 171, 34); color: black; }
+    #sad { background-color: rgb(68, 68, 250); color: white; }
+    #excited { background-color: rgb(215, 103, 246); color: white; }
+    #reset { background-color: grey; color: white; }
+
+
+    button {
+        font-size: 1em;
+        padding: 10px 20px;
+    }
+
+    @media (max-width: 500px) {
+        button {
+            font-size: 0.9em;
+            padding: 8px 18px;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .mood-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        button {
+            width: 80%;
+            font-size: 0.85em;
+            padding: 4px 8px;
+        }
+    }
+
+</style>
+</head>
+<body>
+<div id="container">
+    <h2>My Mood Tracker</h2>
+    <p>How am I feeling today?</p>
+    <h4>Mood: <span class="emoji">🙂</span></h4>
+    <div class="mood-buttons">
+        <button id="happy" onclick="happy()">Happy 😁</button>
+        <button id="sad" onclick="sad()">Sad 😢</button>
+        <button id="excited" onclick="excited()">Excited 🤩</button>
+        <button id="reset" onclick="reset()">Reset</button>
+    </div>
+</div>
+
+<script>
+    function happy(){
+       document.body.style.backgroundColor = "lightyellow";
+       document.querySelector(".emoji").innerText="😁";
+    }
+    function sad(){
+        document.body.style.backgroundColor = "lightblue";
+        document.querySelector(".emoji").innerText="😢";
+    }
+    function excited(){
+        document.body.style.backgroundColor = "pink";
+        document.querySelector(".emoji").innerText="🤩";
+    }
+    function reset(){
+        document.body.style.backgroundColor = "white";
+        document.querySelector(".emoji").innerText="🙂";
+    }
+</script>
+</body>
+</html>
